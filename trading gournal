@@ -1,77 +1,30 @@
 trading-journal/
- ┣ 📂 public/
+ ┣ public/
  ┃ ┗ index.html
- ┣ 📂 src/
+ ┣ src/
  ┃ ┣ App.js
- ┃ ┣ App.css
  ┃ ┣ index.js
  ┃ ┗ index.css
  ┣ package.json
+ ┣ netlify.toml
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Trading Journal</title>
   </head>
   <body>
     <div id="root"></div>
   </body>
 </html>
-import React, { useState } from "react";
-import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin from "@fullcalendar/interaction";
-import "./App.css";
+import React from "react";
 
 function App() {
-  const [entries, setEntries] = useState([]);
-
-  const handleDateClick = (info) => {
-    const note = prompt("Trade note:");
-    const pnl = prompt("Profit/Loss:");
-    const image = prompt("Image URL (optional):");
-
-    if (note || pnl) {
-      setEntries([
-        ...entries,
-        {
-          title: ${pnl ? "PNL: " + pnl : ""} ${note ? "- " + note : ""},
-          date: info.dateStr,
-          image: image || null,
-        },
-      ]);
-    }
-  };
-
   return (
-    <div className="p-4 max-w-4xl mx-auto">
-      <h1 className="text-2xl font-bold text-center mb-4">📈 Trading Journal</h1>
-      <FullCalendar
-        plugins={[dayGridPlugin, interactionPlugin]}
-        initialView="dayGridMonth"
-        dateClick={handleDateClick}
-        events={entries}
-      />
-
-      <div className="mt-6">
-        <h2 className="text-xl font-semibold mb-2">All Entries</h2>
-        {entries.length === 0 && <p>No trades yet.</p>}
-        <ul className="space-y-2">
-          {entries.map((e, i) => (
-            <li key={i} className="p-3 border rounded-lg shadow-sm">
-              <p><strong>{e.date}</strong> → {e.title}</p>
-              {e.image && (
-                <img
-                  src={e.image}
-                  alt="trade screenshot"
-                  className="mt-2 rounded-md max-h-40"
-                />
-              )}
-            </li>
-          ))}
-        </ul>
-      </div>
+    <div className="p-4 max-w-4xl text-center">
+      <h1>📒 Trading Journal</h1>
+      <p>Welcome to your trading journal app!</p>
     </div>
   );
 }
@@ -89,6 +42,7 @@ body {
   margin: 0;
   padding: 0;
 }
+
 .p-4 { padding: 1rem; }
 .max-w-4xl { max-width: 64rem; margin: auto; }
 .text-center { text-align: center; }
@@ -111,3 +65,6 @@ body {
     "eject": "react-scripts eject"
   }
 }
+[build]
+  command = "npm run build"
+  publish = "build"
